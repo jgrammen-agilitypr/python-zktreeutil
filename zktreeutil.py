@@ -170,8 +170,8 @@ class ZkTreeUtil(object):
 		if dest_zk_client.exists(dest_znode_path):
 			if resolve == Resolve.INTERACTIVE:
 				response = ''
-				while string.lower(response) != 'y' and string.lower(response) != 'n':
-					response = raw_input('ZNode at %s already exists at destination. Overwrite? (y/n)' % dest_znode_path)
+				while response.lower() != 'y' and response.lower() != 'n':
+        			response = input('ZNode at %s already exists at destination. Overwrite? (y/n)' % dest_znode_path)
 					self.logger.debug('User response: %s.' % response)
 				if response == 'y':
 					self.logger.debug('Overwriting ZNode data at %s' % dest_znode_path)
